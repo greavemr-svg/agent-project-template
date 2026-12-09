@@ -37,7 +37,7 @@ platforms to check (from `docs/project.md`).
    guess what it looks like.
 3. For every screen and state in scope, drive the app to it using test or
    simulated data only, and capture a screenshot (for example
-   `adb exec-out screencap -p > .evidence/<run-id>/T<n>/<screen>-<state>-android.png`).
+   `adb shell screencap -p /sdcard/<name>.png`, then `adb pull /sdcard/<name>.png .evidence/<run-id>/T<n>/<screen>-<state>-android.png`).
    States that need a fault (offline, server error) are produced with the
    project's simulator or test switches, never by changing application code.
 4. Compare each capture with the design: presence and order of elements, copy
@@ -60,6 +60,7 @@ Severity: **Blocker** (missing screen or state, wrong behaviour, unreadable),
 MISMATCH.
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Change application code, tests, the UX design or the spec. A difference is
   a finding for the developer, or a question for the owner if the design
   itself looks wrong.

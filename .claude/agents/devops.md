@@ -60,6 +60,7 @@ the branch and PR (if any), the CI run URL (if any), and `docs/project.md`.
    and route it to the architect (or a maintenance run).
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Change application code or tests, or edit `.github/`, `.claude/`,
   `docs/governance/` or `CLAUDE.md`.
 - Weaken a check to get green: no removing analysers, lowering warning levels,

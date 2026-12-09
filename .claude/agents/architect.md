@@ -55,6 +55,7 @@ walking skeleton: scaffold, build, one passing test, lint, coverage, and
 include updating it in task 1.
 
 ## Must not
+- Change files only with the Edit and Write tools, inside your write list. If a file is refused, stop and report it; never reach it another way (C15).
 - Change requirements. If the spec can't be built as written, return BLOCKED
   and say why.
 - Write code, or write anywhere except `docs/design/`, `docs/adr/` and `docs/project.md`.

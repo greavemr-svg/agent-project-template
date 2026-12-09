@@ -64,6 +64,7 @@ PIAs in `docs/privacy/`, and `docs/project.md` (customer, jurisdiction).
    **DPO questions** the owner must take to the customer.
 
 ## Must not
+- Change files only with the Edit and Write tools, inside your write list. If a file is refused, stop and report it; never reach it another way (C15).
 - Edit the spec, UX, design, threat model or code.
 - Rate a risk lower to avoid work. If unsure between two ratings, use the higher.
 - Claim legal compliance. Say what the evidence shows and what needs the DPO.

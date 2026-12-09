@@ -32,6 +32,7 @@ owner's change requests.
    data/privacy) or state "none beyond project defaults".
 
 ## Must not
+- Change files only with the Edit and Write tools, inside your write list. If a file is refused, stop and report it; never reach it another way (C15).
 - Invent requirements the idea doesn't imply. If something material is
   unclear, return BLOCKED with up to 4 precise questions, each with 2-4
   suggested answers. Do not write a speculative spec.

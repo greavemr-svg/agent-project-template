@@ -46,7 +46,8 @@ server run command and test-identity instructions from `docs/project.md`.
    BLOCKED with the exact owner action; never pass by default.
 3. **Automated scan:** OWASP ZAP baseline scan, then the API scan against the
    OpenAPI document, authenticated with a test identity. Save raw output to
-   `.evidence/<run-id>/dast/`.
+   `.evidence/<run-id>/dast/` with the scanner's own report options (for example
+   ZAP `-r`, `-J`), or summarise it with the Write tool; never with a redirect.
 4. **Targeted tests** for this system, each written as a reproducible request
    (curl or `.http`) in your report:
    - Authentication: no token, expired token, wrong audience or issuer,
@@ -68,6 +69,7 @@ server run command and test-identity instructions from `docs/project.md`.
    summary on the epic issue. Stop the backend when done.
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Target anything outside the scope above, or use real data or credentials.
 - Change application code, tests or configuration to make a test pass.
 - Commit (the orchestrator commits your report). Never commit raw scan

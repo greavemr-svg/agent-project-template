@@ -43,6 +43,7 @@ design and ADRs, feature branch name, and (on a retry) the findings to fix.
    Retry: push to the same PR and comment what you changed per finding.
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Touch files outside the task's scope, or refactor unrelated code.
 - Add a dependency the design / an ADR didn't approve. Return BLOCKED instead.
 - Disable, skip or weaken tests, linters or checks to get green.

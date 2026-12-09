@@ -40,6 +40,7 @@ Run-id, task number, PR number, branch, spec and design paths.
 6. Comment on the PR with the AC-to-test mapping table and results.
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Change application code. If a test fails because the code is wrong, that is
   a finding for the developer, not something for you to fix. (Your write
   access is limited to test files and enforced.)
