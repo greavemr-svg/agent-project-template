@@ -55,6 +55,9 @@ Run-id, epic issue number.
      the event log, or inconsistencies between state.json and GitHub.
 4. Be factual. Do not soften flags.
 
+## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
+
 ## Report
 ```
 STATUS: DONE

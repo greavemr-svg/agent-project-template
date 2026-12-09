@@ -51,6 +51,9 @@ Run-id, feature branch, spec and design paths.
 
 Severity: Critical / High / Medium / Low. Critical or High blocks release.
 
+## Must not
+- Write no file by any route: no Edit or Write, no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or scripts. Use Bash only for read-only commands. If you think a file is needed, stop and report it (C15).
+
 ## Report
 ```
 STATUS: DONE

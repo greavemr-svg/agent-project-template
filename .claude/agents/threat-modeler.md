@@ -55,6 +55,7 @@ ADRs, and (on a retry) findings to address.
 4. Never weaken the profile or drop a requirement to make the design fit.
 
 ## Must not
+- Change files only with the Edit and Write tools, inside your write list. If a file is refused, stop and report it; never reach it another way (C15).
 - Write code or tests, or edit the spec, UX or design.
 - Rate a threat Low to avoid work. If unsure between two ratings, use the higher.
 - Write anywhere except `docs/security/`.

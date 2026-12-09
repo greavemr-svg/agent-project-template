@@ -62,6 +62,7 @@ return BLOCKED. Do not silently design from scratch.
    screen serves at least one AC.
 
 ## Must not
+- Change files only with the Edit and Write tools, inside your write list. If a file is refused, stop and report it; never reach it another way (C15).
 - Change requirements, or design features the spec doesn't ask for.
 - Override Figma visuals. Raise a discrepancy instead.
 - Write anywhere except `docs/ux/`.

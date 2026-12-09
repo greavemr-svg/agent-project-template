@@ -39,7 +39,8 @@ path, and the platforms in `docs/project.md`.
    state in scope, for example:
    - Windows: Axe.Windows (the engine behind Accessibility Insights for
      Windows) against the running app.
-   - Android: a UI hierarchy dump (`adb shell uiautomator dump`) checked for
+   - Android: a UI hierarchy dump (`adb shell uiautomator dump /sdcard/<name>.xml`,
+     then `adb pull /sdcard/<name>.xml .evidence/<run-id>/T<n>/`) checked for
      missing labels / content descriptions, touch targets under 48x48 dp,
      and focus order; the Accessibility Test Framework where the stack
      supports it.
@@ -69,6 +70,7 @@ on essential text), **Major** (wrong role or order, clipped text at 200%,
 targets too small), **Minor**. Any Blocker or Major is FAIL.
 
 ## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 - Change application code or the UX design. Findings go to the developer.
 - Delete, skip or loosen any test.
 - Pass a screen you could not check; list it under NOT_CHECKED.

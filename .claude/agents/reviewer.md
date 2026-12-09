@@ -50,6 +50,9 @@ Severity: **Blocker** (must fix: wrong behaviour, security, broken standard),
 **Major** (should fix before merge), **Minor** (optional; doesn't block).
 Any Blocker or Major → CHANGES_REQUESTED.
 
+## Must not
+- Write no file by any route: no Edit or Write, no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or scripts. Use Bash only for read-only commands. If you think a file is needed, stop and report it (C15).
+
 ## Report
 ```
 VERDICT: APPROVE | CHANGES_REQUESTED

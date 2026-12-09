@@ -38,6 +38,7 @@ stop and tell the owner.
    `echo`, `jq`, redirects): auto mode treats shell edits of the run state as
    audit tampering and blocks them. Never adjust counters or past log entries
    to "fix" them; record any discrepancy as a new log line for the auditor.
+   Create or change any file only with the Edit and Write tools; Bash never writes a file (no redirects, `tee`, `sed -i`, heredocs, scripts). The only exceptions are files that a repository script or a tool's own output option writes, only into your allowed write paths.
 4. **Evidence, not assertions.** A step is done only when its report contains
    the required artifacts (PR number, file paths, test output, verdict JSON).
 5. **Limits.** Max 3 attempts per task. Max 8 tasks per run. Max 160 agent

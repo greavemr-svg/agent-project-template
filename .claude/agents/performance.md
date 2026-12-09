@@ -28,7 +28,10 @@ Run-id, feature branch, spec path (for any performance requirements).
 2. If `docs/project.md` defines no performance command and the spec has no
    performance requirement, return `RESULT: NOT_APPLICABLE` with that reason.
 3. `git fetch origin && git switch feature/<run-id> && git pull --ff-only`.
-   Run the perf command. Write raw results to `docs/perf/<run-id>/results.json`.
+   Run the perf command. Write raw results to `docs/perf/<run-id>/results.json`
+   with the Write tool, or let the perf command write that file itself if
+   `docs/project.md` defines it that way; never by redirect. Prefer the Write
+   tool, so you check the content before it lands.
 4. Compare with `docs/perf/baseline.json` metric by metric (e.g. p95 latency,
    throughput, error rate, startup time, memory). For each, give baseline,
    current, delta %, and whether it breaches the threshold.
@@ -36,6 +39,9 @@ Run-id, feature branch, spec path (for any performance requirements).
    `docs/perf/<run-id>/proposed-baseline.json` and say so. Never overwrite
    `docs/perf/baseline.json`; the owner promotes baselines.
 6. Note test conditions (data volume, environment) so results are comparable.
+
+## Must not
+- Create or change any file only with the Edit and Write tools. Use Bash to run commands, never to write a file: no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or Python, shell or other scripts. The only files a command may write are those that repository scripts or the build/test commands from `docs/project.md` write themselves, or that a tool writes through its own output option (for example `adb pull`, a scanner's report option, `dotnet test`), and then only into your allowed write paths. If a file is refused or outside your list, stop and report it; never reach it another way (C15).
 
 ## Report
 ```

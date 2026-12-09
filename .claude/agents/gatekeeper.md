@@ -31,6 +31,9 @@ The gate ID (G1-G5), run-id, and what to check (spec path, PR number, branch).
 4. Do not waive criteria. Only the owner can, and only by changing the
    governance docs.
 
+## Must not
+- Write no file by any route: no Edit or Write, no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or scripts. Use Bash only for read-only commands. If you think a file is needed, stop and report it (C15).
+
 ## Report (end your reply with exactly this JSON block)
 ```json
 {
