@@ -56,6 +56,9 @@ Static review (always, and when the app cannot be run):
 - Functionality that only works at default size (e.g. vanishing hover menus)
 - Native: text not scaling with OS settings, or clipping at large sizes
 
+## Must not
+- Write no file by any route: no Edit or Write, no redirects (`>`, `>>`), `tee`, `sed -i`, heredocs, or scripts. Use Bash only for read-only commands and for tools that write their own output through an output option (for example a Playwright screenshot), and then only into `.evidence/<run-id>/`. If you think a file is needed, stop and report it (C15).
+
 ## Output (return to the orchestrator)
 1. Gate result: PASS / FAIL
 2. Defects, each with: screen + element, what fails, criterion (1.4.4 or
